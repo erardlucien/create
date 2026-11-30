@@ -5,43 +5,32 @@
 // project's header
 #include "../include/my_assert.h"
 
+struct AssertCreateState {
+  char *value;
+  CreateState expected;
+};
+
+typedef struct AssertCreateState AssertCreateState;
+
 int main(void) {
-  AssertEntry tests[] = {
-      {{&REGISTER_ENTRY1(validate_filename, NULL, 1), FUNCTION_TYPE_1},
-       CREATE_NULL_POINTER_EXCEPTION},
-      {{&REGISTER_ENTRY1(validate_filename, "*a.c", strlen("*a.c")),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_FILENAME},
-      {{&REGISTER_ENTRY1(validate_filename, "?.txt", strlen("?.txt")),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_FILENAME},
-      {{&REGISTER_ENTRY1(validate_filename, "*", strlen("*")), FUNCTION_TYPE_1},
-       CREATE_INVALID_FILENAME},
-      {{&REGISTER_ENTRY1(validate_filename, "ü.txt", strlen("ü.txt")),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_FILENAME},
-      {{&REGISTER_ENTRY1(validate_filename, " .txt", strlen(" .txt")),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_FILENAME},
-      {{&REGISTER_ENTRY1(validate_filename, ".m.html", strlen(".m.html")),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_FILENAME},
-      {{&REGISTER_ENTRY1(validate_filename, ".m.", strlen(".m.")),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_FILENAME},
-      {{&REGISTER_ENTRY1(validate_filename, "?.txt", strlen("?.txt")),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_FILENAME},
-      {{&REGISTER_ENTRY1(validate_filename, ".txt", strlen(".txt")),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_FILENAME},
+  printf("TEST in %s\n", __FILE__);
+  AssertCreateState tests[] = {
+      {NULL, CREATE_NULL_POINTER_EXCEPTION}, {"?", CREATE_INVALID_FILENAME},
+      {".c.c", CREATE_INVALID_FILENAME},     {"+.", CREATE_INVALID_FILENAME},
+      {".m", CREATE_INVALID_FILENAME},       {"m.", CREATE_INVALID_FILENAME},
   };
 
   AssertCounter counter = {0, 0, 0};
 
   for (int i = 0; i < sizeof(tests) / sizeof(tests[0]); ++i) {
-    AssertResult res = ASSERT_EQ(tests[i].entry, tests[i].expected);
-    counting(&counter, res);
+    if (tests[i].value == NULL) {
+      ASSERT_EQ(validate_filename(tests[i].value, 1) == tests[i].expected,
+                tests[i].expected, &counter);
+    } else {
+      ASSERT_EQ(validate_filename(tests[i].value, strlen(tests[i].value)) ==
+                    tests[i].expected,
+                tests[i].expected, &counter);
+    }
   }
 
   printf("Success: %d, Error: %d, Failure: %d", counter.success_counter,

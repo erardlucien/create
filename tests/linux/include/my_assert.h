@@ -1,8 +1,9 @@
 #ifndef MY_ASSERT_H
 #define MY_ASSERT_H
 // standart library
+#include <stdbool.h>
 // project's header
-#include "function_entry.h"
+#include "../../../common/include/files.h"
 
 enum AssertResult {
   ASSERT_SUCCESS = 0,
@@ -22,17 +23,11 @@ struct AssertCounter {
 
 typedef struct AssertCounter AssertCounter;
 
-struct AssertEntry {
-  FunctionEntry entry;
-  CreateState expected;
-};
+#define ASSERT_EQ(exp, expected, pcounter)                                     \
+  counting(pcounter, assert_eq_impl((exp), (expected), (#exp), __LINE__))
 
-typedef struct AssertEntry AssertEntry;
-
-#define ASSERT_EQ(entry, expected) assert_eq_impl((entry), (expected), __LINE__)
-
-extern AssertResult assert_eq_impl(FunctionEntry entry, CreateState expected,
-                                   int line);
+extern AssertResult assert_eq_impl(bool expression, CreateState expected,
+                                   char *expression_str, int line);
 
 extern void counting(AssertCounter *pcounter, AssertResult res);
 

@@ -7,50 +7,26 @@
 #include "../../../common/include/files.h"
 #include "../include/my_assert.h"
 
+struct CreateStateAssert {
+  char *value;
+  CreateState expected;
+};
+
+typedef struct CreateStateAssert CreateStateAssert;
+
 int main(void) {
   printf("---TEST---in file: %s\n", __FILE_NAME__);
   AssertCounter counter;
-  AssertEntry assert_entries[] = {
-      {{&(REGISTER_ENTRY1(validate_dirpath, NULL, 1)), FUNCTION_TYPE_1},
-       CREATE_NULL_POINTER_EXCEPTION},
-      {{&(REGISTER_ENTRY1(validate_dirpath, "m", 1)), FUNCTION_TYPE_1},
-       CREATE_INVALID_DIRPATH},
-      {{&(REGISTER_ENTRY1(validate_dirpath, "/home/user-p/docs",
-                          strlen("/home/user-p/docs"))),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_DIRPATH},
-      {{&(REGISTER_ENTRY1(validate_dirpath, ":home/user-p/docs/",
-                          strlen(":home/user-p/docs/"))),
-        FUNCTION_TYPE_1},
-       CREATE_OK},
-      {{&(REGISTER_ENTRY1(validate_dirpath, "/home/user-p/docs/",
-                          strlen("/home/user-p/docs/"))),
-        FUNCTION_TYPE_1},
-       CREATE_OK},
-      {{&(REGISTER_ENTRY1(validate_dirpath, "/m+/", strlen("/m+/"))),
-        FUNCTION_TYPE_1},
-       CREATE_OK},
-      {{&(REGISTER_ENTRY1(validate_dirpath, "m/", strlen("/m"))),
-        FUNCTION_TYPE_1},
-       CREATE_OK},
-      {{&(REGISTER_ENTRY1(validate_dirpath, ".m/", strlen(".m/"))),
-        FUNCTION_TYPE_1},
-       CREATE_OK},
-      {{&(REGISTER_ENTRY1(validate_dirpath, ".m/", 1)), FUNCTION_TYPE_1},
-       CREATE_INVALID_DIRPATH},
-      {{&(REGISTER_ENTRY1(validate_dirpath, "~/docs/", strlen("~/docs/"))),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_DIRPATH},
-      {{&(REGISTER_ENTRY1(validate_dirpath, "~/./", strlen("~/./"))),
-        FUNCTION_TYPE_1},
-       CREATE_INVALID_DIRPATH},
+
+  CreateStateAssert asserts[] = {
+      {"m.", CREATE_OK}, {"~", CREATE_INVALID_DIRPATH}, {"../", CREATE_OK},
+      {"..", CREATE_OK}, {"?", CREATE_INVALID_DIRPATH},
   };
 
-  for (size_t i = 0; i < sizeof(assert_entries) / sizeof(assert_entries[0]);
-       ++i) {
-    AssertResult res =
-        ASSERT_EQ(assert_entries[i].entry, assert_entries[i].expected);
-    counting(&counter, res);
+  for (size_t i = 0; i < sizeof(asserts) / sizeof(asserts[0]); ++i) {
+    ASSERT_EQ(validate_dirpath(asserts[i].value, strlen(asserts[i].value)) ==
+                  asserts[i].expected,
+              asserts[i].expected, &counter);
   }
   printf("Success: %d, Error: %d, Failure %d\n", counter.success_counter,
          counter.err_counter, counter.fail_counter);

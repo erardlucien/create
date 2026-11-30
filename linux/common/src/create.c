@@ -209,7 +209,7 @@ CreateState choose_option(char *option, char **argv, int argc) {
   if (option_index == INVALID_OPTION) {
     return CREATE_INVALID_OPTION;
   } else if (option_index == HELP) {
-    return argc == 2 ? CREATE_HELP : CREATE_INVALID_OPTION;
+    return argc == HELP_LEN ? CREATE_HELP : CREATE_INVALID_OPTION;
   }
 
   MarkCounter counter = {0, 0, 0};
@@ -318,8 +318,6 @@ CreateState choose_option(char *option, char **argv, int argc) {
   case DIFFERENT_DIRS:
     return argc > MIN_ARGS ? create_different_dir(argv, argc)
                            : CREATE_INVALID_OPTION;
-  case HELP:
-    return argc == HELP_LEN ? CREATE_HELP : CREATE_INVALID_OPTION;
 #ifdef CDF
   case PARENT:
     return argc > MIN_ARGS ? create_different_dir(argv, argc)
