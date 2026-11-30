@@ -68,7 +68,7 @@ CreateState extract_directory_path(char **dirpath, char *copy_filepath,
   }
 
   if ((i + 1) < filepath_len - 1 && copy_filepath[i] == SEP_CHAR) {
-    copy_filepath[i] = END_STR;
+    copy_filepath[i + 1] = END_STR;
     *dirpath = copy_filepath;
     return CREATE_OK;
   }

@@ -22,7 +22,7 @@ int main(void) {
       {NULL, "", NULL, CREATE_INVALID_FILEPATH},
       {(char **)malloc(sizeof(char *)), "", NULL, CREATE_INVALID_FILEPATH},
       {(char **)malloc(sizeof(char *)), "/home/dummy/Documents/main.txt",
-       "/home/dummy/Documents", CREATE_OK},
+       "/home/dummy/Documents/", CREATE_OK},
       {(char **)malloc(sizeof(char *)), "main.cpp", NULL,
        CREATE_INVALID_DIRPATH}};
 
