@@ -46,6 +46,7 @@ linux_cnf_obj =	$(ALWAYS_OBJ) $(OBJ_DIR)/$(LINUX_CNF_DIR)/cnf.o
 linux_cdf_obj = $(ALWAYS_CDF_OBJ) $(OBJ_DIR)/$(LINUX_CDF_DIR)/cdf.o
 linux_test_validate_filename_obj = $(ALWAYS_OBJ) $(ALWAYS_TEST_OBJ) $(OBJ_DIR)/$(TESTS_LINUX_DIR)/test_validate_filename.o
 test_validate_dirpath_objs = $(ALWAYS_OBJ) $(ALWAYS_TEST_OBJ) $(OBJ_DIR)/$(TESTS_LINUX_DIR)/test_validate_dirpath.o
+linux_test_extract_dir_objs = $(ALWAYS_OBJ) $(ALWAYS_TEST_OBJ) $(OBJ_DIR)/$(TESTS_LINUX_DIR)/test_extract_dirpath.o
 linux_cdf: $(linux_cdf_obj) | $(BIN_DIR)/$(LINUX_CDF_DIR)
 	$(CC) $(LDFLAGS) -I $(PCH_DIR)/$(LINUX_CDF_DIR) -I $(PCH_DIR)/$(LINUX_COMMON_DIR) -I $(PCH_DIR)/$(COMON_DIR) $^ -o $(BIN_DIR)/$(LINUX_CDF_DIR)/$@
 linux_cnf: $(linux_cnf_obj) | $(BIN_DIR)/$(LINUX_CNF_DIR)
@@ -53,6 +54,8 @@ linux_cnf: $(linux_cnf_obj) | $(BIN_DIR)/$(LINUX_CNF_DIR)
 linux_test_validate_dirpath: $(test_validate_dirpath_objs) | $(BIN_DIR)/$(TESTS_LINUX_DIR)
 	$(CC) $(LDFLAGS) -I $(PCH_DIR)/$(TESTS_LINUX_DIR) -I $(PCH_DIR)/$(LINUX_COMMON_DIR) -I $(PCH_DIR)/$(COMON_DIR) $^ -o $(BIN_DIR)/$(TESTS_LINUX_DIR)/$@
 linux_test_validate_filename: $(linux_test_validate_filename_obj) | $(BIN_DIR)/$(TESTS_LINUX_DIR)
+	$(CC) $(LDFLAGS) -I $(PCH_DIR)/$(TESTS_LINUX_DIR) -I $(PCH_DIR)/$(LINUX_COMMON_DIR) -I $(PCH_DIR)/$(COMON_DIR) $^ -o $(BIN_DIR)/$(TESTS_LINUX_DIR)/$@
+linux_test_extract_dirpath: $(linux_test_extract_dir_objs) | $(BIN_DIR)/$(TESTS_LINUX_DIR)
 	$(CC) $(LDFLAGS) -I $(PCH_DIR)/$(TESTS_LINUX_DIR) -I $(PCH_DIR)/$(LINUX_COMMON_DIR) -I $(PCH_DIR)/$(COMON_DIR) $^ -o $(BIN_DIR)/$(TESTS_LINUX_DIR)/$@
 
 # For Object-files

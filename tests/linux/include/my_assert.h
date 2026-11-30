@@ -1,7 +1,6 @@
 #ifndef MY_ASSERT_H
 #define MY_ASSERT_H
 // standart library
-#include <stdbool.h>
 // project's header
 #include "../../../common/include/files.h"
 
@@ -23,12 +22,18 @@ struct AssertCounter {
 
 typedef struct AssertCounter AssertCounter;
 
-#define ASSERT_EQ(exp, expected, pcounter)                                     \
-  counting(pcounter, assert_eq_impl((exp), (expected), (#exp), __LINE__))
+#define ASSERT_EQ(actual, expected, pcounter, test_i)                          \
+  counting(pcounter, assert_eq_impl((actual), (expected), __LINE__, test_i))
 
-extern AssertResult assert_eq_impl(bool expression, CreateState expected,
-                                   char *expression_str, int line);
+extern AssertResult assert_eq_impl(CreateState actual, CreateState expected,
+                                   int line, int test_i);
 
 extern void counting(AssertCounter *pcounter, AssertResult res);
+
+#define ASSERT_EQ_VALUE(actual, expected, pcounter, test_i)                    \
+  counting(pcounter, assert_eq_value((actual), (expected), __LINE__, test_i))
+
+extern AssertResult assert_eq_value(char *actual, char *expected, int line,
+                                    int test_i);
 
 #endif // !MY_ASSERT_H

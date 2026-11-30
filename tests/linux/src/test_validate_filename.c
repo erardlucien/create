@@ -24,12 +24,11 @@ int main(void) {
 
   for (int i = 0; i < sizeof(tests) / sizeof(tests[0]); ++i) {
     if (tests[i].value == NULL) {
-      ASSERT_EQ(validate_filename(tests[i].value, 1) == tests[i].expected,
-                tests[i].expected, &counter);
+      ASSERT_EQ(validate_filename(tests[i].value, 1), tests[i].expected,
+                &counter, i);
     } else {
-      ASSERT_EQ(validate_filename(tests[i].value, strlen(tests[i].value)) ==
-                    tests[i].expected,
-                tests[i].expected, &counter);
+      ASSERT_EQ(validate_filename(tests[i].value, strlen(tests[i].value)),
+                tests[i].expected, &counter, i);
     }
   }
 

@@ -24,9 +24,8 @@ int main(void) {
   };
 
   for (size_t i = 0; i < sizeof(asserts) / sizeof(asserts[0]); ++i) {
-    ASSERT_EQ(validate_dirpath(asserts[i].value, strlen(asserts[i].value)) ==
-                  asserts[i].expected,
-              asserts[i].expected, &counter);
+    ASSERT_EQ(validate_dirpath(asserts[i].value, strlen(asserts[i].value)),
+              asserts[i].expected, &counter, i);
   }
   printf("Success: %d, Error: %d, Failure %d\n", counter.success_counter,
          counter.err_counter, counter.fail_counter);

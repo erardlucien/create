@@ -57,18 +57,23 @@ CreateState extract_filename(char **filename, char *filepath,
 
 CreateState extract_directory_path(char **dirpath, char *copy_filepath,
                                    size_t filepath_len) {
-  if (copy_filepath == NULL || filepath_len != strlen(copy_filepath)) {
+  if (copy_filepath == NULL || filepath_len == 0 ||
+      filepath_len != strlen(copy_filepath)) {
     return CREATE_INVALID_FILEPATH;
   }
 
   size_t i = filepath_len - 1;
-  while (copy_filepath[i] != SEP_CHAR && i > 0) {
+  while (i > 0 && copy_filepath[i] != SEP_CHAR) {
     --i;
   }
 
-  copy_filepath[i + 1] = END_STR;
-  *dirpath = copy_filepath;
-  return CREATE_OK;
+  if ((i + 1) < filepath_len - 1 && copy_filepath[i] == SEP_CHAR) {
+    copy_filepath[i] = END_STR;
+    *dirpath = copy_filepath;
+    return CREATE_OK;
+  }
+
+  return CREATE_INVALID_DIRPATH;
 }
 
 CreateState validate_dirpath(const char *dirpath, size_t dirpath_len) {
