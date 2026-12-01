@@ -22,11 +22,15 @@ struct AssertCounter {
 
 typedef struct AssertCounter AssertCounter;
 
+#define STR(x) #x
+#define DSTR(x) STR(x)
+
 #define ASSERT_EQ(actual, expected, pcounter, test_i)                          \
-  counting(pcounter, assert_eq_impl((actual), (expected), __LINE__, test_i))
+  counting(pcounter, assert_eq_impl((actual), (expected), __LINE__, test_i,    \
+                                    DSTR(actual)))
 
 extern AssertResult assert_eq_impl(CreateState actual, CreateState expected,
-                                   int line, int test_i);
+                                   int line, int test_i, char *actual_str);
 
 extern void counting(AssertCounter *pcounter, AssertResult res);
 

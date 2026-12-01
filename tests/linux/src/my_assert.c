@@ -7,12 +7,13 @@
 #define NULL_AS_STR "NULL"
 
 AssertResult assert_eq_impl(CreateState actual, CreateState expected, int line,
-                            int test_i) {
+                            int test_i, char *actual_str) {
 
   if (actual != expected) {
     fprintf(stderr,
-            "[FAILURE] at line: %d text-index: %d, expected: %d, actual: %d\n",
-            line, test_i, expected, actual);
+            "[FAILURE] at line: %d text-index: %d, expected: %d, actual: %d "
+            "from %s\n",
+            line, test_i, expected, actual, actual_str);
     return ASSERT_FAILURE;
   }
 

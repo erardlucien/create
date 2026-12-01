@@ -93,8 +93,8 @@ Makefile  Test build (for now)
 ## Project status
 
 - `cnf` and `cdf` are almost fully implemented for Linux.
-- Tested so far: `validate_dirpath()`, `validate_filename()`.
-- Next: `extract_directory_path()`, then the functions in `files.h` and `create.h`.
+- Tested so far: `validate_dirpath()`, `validate_filename()`, `extract_directory_path()`.
+- Next: ,`extract_filename()` from `create.h`.
 - Some requirements are not yet met, so treat the tools as experimental.
 
 ## License
