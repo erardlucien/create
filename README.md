@@ -1,6 +1,7 @@
 # create
 
 Two small command-line tools for creating many files at once.
+***Note*** This project is just for learning purpose, please don't use it as your daily programs.
 
 | Tool  | What it does                                                        |
 | ----- | ------------------------------------------------------------------- |
@@ -96,7 +97,6 @@ Makefile  Test build (for now)
 - Tested so far: `validate_dirpath()`, `validate_filename()`, `extract_directory_path()`.
 - Next: `extract_filename()` from `create.h`.
 - Some requirements are not yet met, so treat the tools as experimental.
-- This project is just for learning-purpose.
 
 ## License
 
